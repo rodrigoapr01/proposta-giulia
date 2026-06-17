@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transiva · Solo per te, Giulia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F8EDE8; --paper-card:#FFF8F4; --ink:#1F1419; --plum:#3A2230;
+    --coral:#FF5C49; --coral-deep:#D6402F; --clay:#E3C2B6; --muted:#8C7A78;
+    --line:#E0CCC4; --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--coral-deep)}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:400;line-height:1.04;margin:0}
+
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:24px 28px;max-width:var(--maxw);margin:0 auto}
+  .mark{font-family:"Fraunces",serif;font-weight:600;font-size:20px;letter-spacing:.04em}
+  .mark span{color:var(--coral-deep)}
+  .conf{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--coral-deep);border:1px solid var(--coral);border-radius:100px;padding:6px 14px}
+
+  .hero{padding:54px 0 72px}
+  .hero .eyebrow{margin-bottom:28px}
+  .hero h1{font-size:clamp(44px,8.5vw,104px);letter-spacing:-.02em}
+  .hero h1 em{font-style:italic;color:var(--coral-deep)}
+  .hero .lede{max-width:580px;margin:36px 0 0;font-size:19px;color:var(--plum)}
+  .prepared{margin-top:48px;display:flex;gap:34px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .prepared b{display:block;color:var(--ink);font-size:15px;font-weight:600;margin-top:3px}
+
+  .block{padding:80px 0;border-top:1px solid var(--line)}
+  .block-head{display:flex;align-items:baseline;gap:18px;margin-bottom:28px}
+  .block-head .num{font-family:"Fraunces",serif;font-size:15px;color:var(--coral-deep)}
+  .block-head h2{font-size:clamp(28px,4.8vw,44px);letter-spacing:-.01em}
+  .block-intro{max-width:620px;color:var(--plum);margin:0 0 34px}
+
+  /* findings */
+  .finding{padding:30px 0;border-top:1px solid var(--line)}
+  .finding:first-of-type{border-top:none;padding-top:6px}
+  .finding h3{font-size:clamp(21px,3.2vw,28px);letter-spacing:-.01em;margin-bottom:10px}
+  .finding p{margin:0;color:var(--plum);font-size:16px;max-width:700px}
+
+  /* gut-check */
+  .gut{background:var(--paper-card);border:1px solid var(--line);border-radius:8px;padding:42px 40px}
+  .gut ul{list-style:none;margin:0;padding:0}
+  .gut li{padding:18px 0;border-top:1px solid var(--line);color:var(--plum);font-size:16px;display:flex;gap:14px}
+  .gut li:first-child{border-top:none;padding-top:0}
+  .gut li::before{content:"—";color:var(--coral-deep);flex:none;font-weight:600}
+  .gut .close{margin:28px 0 0;font-family:"Fraunces",serif;font-style:italic;font-size:21px;line-height:1.45;color:var(--ink)}
+
+  /* split */
+  .split{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:6px;overflow:hidden}
+  .pane{padding:40px 36px}
+  .pane.dark{background:var(--ink);color:var(--paper)}
+  .pane .pane-k{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--coral-deep)}
+  .pane.dark .pane-k{color:var(--clay)}
+  .pane h3{font-size:30px;margin:10px 0 18px}
+  .pane p{margin:0;font-size:16px;line-height:1.62}
+  .pane.dark p{color:#E7D8D2}
+  .split-note{margin-top:20px;padding:20px 24px;background:var(--paper-card);border:1px solid var(--line);border-left:3px solid var(--coral);border-radius:4px;font-size:15px;color:var(--plum)}
+
+  /* timeline */
+  .phase{display:grid;grid-template-columns:140px 1fr;gap:28px;padding:28px 0;border-top:1px solid var(--line)}
+  .phase:first-child{border-top:none;padding-top:6px}
+  .phase-when .ph{font-family:"Fraunces",serif;font-size:13px;color:var(--coral-deep);font-weight:600}
+  .phase-when .wn{display:block;font-size:14px;color:var(--muted);margin-top:6px}
+  .phase-body h3{font-size:22px;margin-bottom:7px}
+  .phase-body p{margin:0;font-size:15px;color:var(--plum)}
+  .truth{margin-top:40px;padding:28px 32px;background:var(--plum);color:var(--paper);border-radius:6px;font-family:"Fraunces",serif;font-size:21px;line-height:1.4;font-style:italic}
+  .truth span{color:var(--clay);font-family:"Hanken Grotesk",sans-serif;font-size:14px;display:block;margin-top:14px;font-style:normal;letter-spacing:.02em}
+
+  /* form */
+  .formintro{max-width:640px;margin-bottom:30px;color:var(--plum)}
+  fieldset{border:none;margin:0;padding:38px 0 0}
+  legend{padding:0;font-family:"Fraunces",serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-deep);font-weight:600;margin-bottom:6px}
+  .field{padding:24px 0;border-top:1px solid var(--line)}
+  .field:first-of-type{border-top:none}
+  .field > label{display:block;font-weight:600;font-size:16px;margin-bottom:4px}
+  .field .hint{font-size:13px;color:var(--muted);margin-bottom:14px}
+  .opts{display:flex;flex-wrap:wrap;gap:10px}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .opt span{display:block;padding:11px 16px;border:1px solid var(--line);border-radius:100px;background:var(--paper-card);font-size:14.5px;cursor:pointer;transition:.18s}
+  .opt input:checked + span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .opt input:focus-visible + span{outline:2px solid var(--coral);outline-offset:2px}
+  input[type=text], textarea{width:100%;font-family:inherit;font-size:16px;color:var(--ink);background:var(--paper-card);border:1px solid var(--line);border-radius:6px;padding:13px 15px}
+  textarea{resize:vertical;min-height:84px}
+  input[type=text]:focus, textarea:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 3px rgba(255,92,73,.15)}
+
+  .send{padding:56px 0 12px;border-top:1px solid var(--line);margin-top:40px;text-align:center}
+  .send p{max-width:480px;margin:0 auto 24px;color:var(--plum)}
+  .btn{display:inline-flex;align-items:center;gap:11px;background:var(--coral);color:#fff;border:none;border-radius:100px;font-family:inherit;font-weight:700;font-size:17px;padding:17px 34px;cursor:pointer;transition:.18s;text-decoration:none}
+  .btn:hover{background:var(--coral-deep)}
+  .btn:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+  .btn svg{width:20px;height:20px}
+  .copy{display:inline-block;margin-top:18px;font-size:14px;color:var(--muted);background:none;border:none;cursor:pointer;text-decoration:underline;font-family:inherit}
+  .copy:hover{color:var(--ink)}
+
+  footer{border-top:1px solid var(--line);padding:44px 0 64px;text-align:center}
+  footer .fmark{font-family:"Fraunces",serif;font-weight:600;font-size:22px;letter-spacing:.04em}
+  footer .fmark span{color:var(--coral-deep)}
+  footer p{font-size:13px;color:var(--muted);max-width:430px;margin:14px auto 0}
+
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:720px){
+    body{font-size:16px}
+    .split{grid-template-columns:1fr}
+    .pane{padding:32px 26px}
+    .phase{grid-template-columns:1fr;gap:8px}
+    .gut{padding:32px 26px}
+    .block{padding:60px 0}
+    .topbar{padding:18px 22px}
+    .wrap{padding:0 22px}
+  }
+  @media (prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="mark">transiva<span>.</span></div>
+    <div class="conf">Confidenziale</div>
+  </div>
+
+  <header class="hero wrap">
+    <div class="eyebrow rv">Riservato a te</div>
+    <h1 class="rv">Ho guardato bene<br>com'è questo mondo.<br>Te lo dico <em>dritto.</em></h1>
+    <p class="lede rv">Prima di buttarci dentro qualcosa, mi sono informato per bene. Qui ti spiego com'è davvero, cosa comporta sul serio, e come potrei darti una mano — se poi decidi di farlo.</p>
+    <div class="prepared rv">
+      <div>Per<b>Giulia</b></div>
+      <div>Da<b>Rodrigo · Transiva</b></div>
+      <div>Cos'è<b>Una proposta</b></div>
+    </div>
+  </header>
+
+  <section class="block wrap">
+    <div class="block-head rv"><span class="num">01</span><h2>Come funziona davvero</h2></div>
+    <p class="block-intro rv">Mi sono guardato un po' di creator, agenzie e numeri veri. Te lo riassumo come sta, senza giri di parole.</p>
+
+    <div class="finding rv">
+      <h3>Non vince chi è più bella. Vince chi ha un sistema.</h3>
+      <p>Quelle che guadagnano sul serio non sono le più belle: sono delle piccole aziende, con un modo preciso per portare gente, gestire i fan e vendere bene. Il bello aiuta, ma da solo non basta.</p>
+    </div>
+    <div class="finding rv">
+      <h3>OnlyFans non ti porta nessuno.</h3>
+      <p>Non c'è un algoritmo che ti fa scoprire da dentro. I fan arrivano da fuori: vuol dire creare contenuti e pubblicarli ogni giorno su più piattaforme — Instagram, TikTok, Reddit, X — per farti conoscere. È la parte più faticosa, ed è dove quasi tutte mollano.</p>
+    </div>
+    <div class="finding rv">
+      <h3>I soldi sono nelle chat, non nell'abbonamento.</h3>
+      <p>La fetta grossa degli incassi delle creator forti arriva dai messaggi privati e dai contenuti su richiesta, non dall'iscrizione mensile. Per questo parlare coi fan conta più di tutto il resto.</p>
+    </div>
+    <div class="finding rv">
+      <h3>Ci vuole tempo — e chi dice il contrario mente.</h3>
+      <p>I primi mesi si costruisce e basta. Gli incassi seri arrivano quando la macchina gira, di solito dal terzo o quarto mese. Scorciatoie oneste non ne esistono.</p>
+    </div>
+    <div class="finding rv">
+      <h3>La privacy te la costruisci, non la speri.</h3>
+      <p>Si può bloccare l'Italia o la tua zona dal profilo, lavorare coperti, mettere il watermark, proteggere i contenuti. La discrezione la sistemiamo prima di pubblicare qualsiasi cosa.</p>
+    </div>
+  </section>
+
+  <section class="block wrap">
+    <div class="block-head rv"><span class="num">02</span><h2>Sei sicura?</h2></div>
+    <p class="block-intro rv">L'idea è venuta da te, e mi fa piacere. Proprio per questo voglio essere onesto fino in fondo: prima di partire, leggiti bene cosa comporta davvero.</p>
+    <div class="gut rv">
+      <ul>
+        <li>È lavoro vero, e per niente glamour: la fatica vera è la costanza di tutti i giorni, non la foto bella.</li>
+        <li>So che non sei una da social. Ma per farti conoscere dovrai metterti in gioco e creare contenuti un po' ovunque — Instagram, TikTok, Reddit, X — diventando in piccolo una specie di creator. È la parte che ti porta le persone, e all'inizio sarà fuori dalla tua comfort zone.</li>
+        <li>Certe cose, una volta online, possono girare. La privacy abbassa di parecchio il rischio, ma azzerarlo del tutto non si può. Voglio che tu lo sappia.</li>
+        <li>In Italia c'è ancora un po' di pregiudizio su queste cose, e tu hai la tua vita e la gente intorno. Si gestisce con discrezione, ma te lo dico chiaro lo stesso.</li>
+        <li>L'idea è tua, e va benissimo così. Io voglio solo che tu parta sapendo tutto — con la testa lucida, non sull'entusiasmo del momento.</li>
+      </ul>
+      <p class="close">Se dopo aver letto tutto te la senti ancora, ci sono al cento per cento. Se ti viene qualche dubbio, ne parliamo con calma — nessuna fretta.</p>
+    </div>
+  </section>
+
+  <section class="block wrap">
+    <div class="block-head rv"><span class="num">03</span><h2>Come ti seguo</h2></div>
+    <p class="block-intro rv">Niente "faccio tutto io". Ci dividiamo i compiti in modo chiaro, così funziona per entrambi e non ci ammazziamo di lavoro.</p>
+    <div class="split rv">
+      <div class="pane">
+        <div class="pane-k">Tu</div>
+        <h3>Il volto</h3>
+        <p>I contenuti, la tua faccia, il tuo modo di essere, il rapporto con chi ti segue. La parte che nessuno può fare al posto tuo — ed è proprio quella che ti rende unica.</p>
+      </div>
+      <div class="pane dark">
+        <div class="pane-k">Io · Transiva</div>
+        <h3>Il sistema</h3>
+        <p>Tutto il resto: portare gente sul profilo, tenere in ordine i fan, decidere prezzi e offerte, automatizzare le rotture, guardare i numeri e migliorare strada facendo. La macchina che ti porta le persone e le tiene lì.</p>
+      </div>
+    </div>
+    <div class="split-note rv">Chiacchierare ogni giorno coi fan resta roba tua — o, più avanti quando i numeri lo reggono, di una persona dedicata che scegliamo insieme. Io non scrivo mai ai fan fingendo di essere te: il fatto che sei vera è la tua arma migliore, non la tocco.</div>
+  </section>
+
+  <section class="block wrap">
+    <div class="block-head rv"><span class="num">04</span><h2>Il percorso</h2></div>
+    <div class="phase rv">
+      <div class="phase-when"><span class="ph">Fase 01</span><span class="wn">Settimana 1–3</span></div>
+      <div class="phase-body"><h3>Fondamenta</h3><p>Decidiamo chi sei, i tuoi limiti, la parte legale e la privacy, com'è fatto il profilo. Sistemiamo tutto prima di farti vedere in giro.</p></div>
+    </div>
+    <div class="phase rv">
+      <div class="phase-when"><span class="ph">Fase 02</span><span class="wn">Mese 1–2</span></div>
+      <div class="phase-body"><h3>Il sistema</h3><p>Pagine, gestione dei fan, calendario dei contenuti e i primi posti da cui far arrivare gente. Montiamo la macchina prima di accenderla.</p></div>
+    </div>
+    <div class="phase rv">
+      <div class="phase-when"><span class="ph">Fase 03</span><span class="wn">Mese 2–4</span></div>
+      <div class="phase-body"><h3>Trazione</h3><p>Il traffico inizia a girare ogni giorno: primi fan, primi incassi, primi dati. Qui si semina e si capisce cosa funziona davvero.</p></div>
+    </div>
+    <div class="phase rv">
+      <div class="phase-when"><span class="ph">Fase 04</span><span class="wn">Mese 4 +</span></div>
+      <div class="phase-body"><h3>Scala</h3><p>Spingiamo su quello che funziona, alziamo gli incassi e vediamo insieme se serve una mano dedicata per le chat.</p></div>
+    </div>
+    <div class="truth rv">I primi mesi si costruisce. Gli incassi seri arrivano quando la macchina ha massa — di solito dal terzo o quarto mese.<span>Chi ti promette soldi facili dalla prima settimana ti sta prendendo in giro. Io preferisco dirti come stanno le cose.</span></div>
+  </section>
+
+  <section class="block wrap">
+    <div class="block-head rv"><span class="num">05</span><h2>Cosa mi serve da te</h2></div>
+    <p class="formintro rv">Quattro domande veloci e oneste. Restano tra noi e mi servono per farti una strategia su misura, non la solita roba copiata. Quando hai finito, parte tutto su WhatsApp.</p>
+
+    <form id="brief">
+      <fieldset>
+        <legend>Il tuo progetto</legend>
+        <div class="field">
+          <label>Quanto vuoi metterti in gioco?</label>
+          <div class="hint">Non c'è una risposta giusta. Mi serve solo per capire dove possiamo arrivare — e dove no.</div>
+          <div class="opts" data-q="Livello">
+            <label class="opt"><input type="radio" name="livello" value="Soft — lingerie, suggestivo, niente nudo"><span>Soft / suggestivo</span></label>
+            <label class="opt"><input type="radio" name="livello" value="Sensuale — nudo non esplicito"><span>Sensuale, non esplicito</span></label>
+            <label class="opt"><input type="radio" name="livello" value="Esplicito"><span>Esplicito</span></label>
+            <label class="opt"><input type="radio" name="livello" value="Non so ancora, ne parliamo"><span>Non so ancora</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>La faccia ce la metti?</label>
+          <div class="hint">Mostrarla fa guadagnare di più; non mostrarla ti protegge. Si può anche partire coperti e decidere dopo.</div>
+          <div class="opts" data-q="Viso">
+            <label class="opt"><input type="radio" name="viso" value="Sì, ci metto la faccia"><span>Sì, ci metto la faccia</span></label>
+            <label class="opt"><input type="radio" name="viso" value="No, niente faccia"><span>No, niente faccia</span></label>
+            <label class="opt"><input type="radio" name="viso" value="Parziale / da decidere"><span>Parziale / da decidere</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="confini">Cosa non faresti mai?</label>
+          <div class="hint">I tuoi limiti, qualunque sia l'offerta. Li scriviamo una volta e li rispettiamo sempre.</div>
+          <textarea id="confini" name="Confini" placeholder="Scrivi liberamente…"></textarea>
+        </div>
+        <div class="field">
+          <label for="nicchia">Che tipo ti senti?</label>
+          <div class="hint">Es. fitness, alternativa, lusso, ragazza della porta accanto, elegante… anche solo una sensazione.</div>
+          <input type="text" id="nicchia" name="Immagine/nicchia" placeholder="In una frase…">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Obiettivi & tempo</legend>
+        <div class="field">
+          <label>Quanto ti piacerebbe guadagnare al mese, a regime?</label>
+          <div class="opts" data-q="Obiettivo mensile">
+            <label class="opt"><input type="radio" name="obiettivo" value="Fino a 1.000€"><span>Fino a 1.000€</span></label>
+            <label class="opt"><input type="radio" name="obiettivo" value="1.000–3.000€"><span>1.000–3.000€</span></label>
+            <label class="opt"><input type="radio" name="obiettivo" value="3.000–8.000€"><span>3.000–8.000€</span></label>
+            <label class="opt"><input type="radio" name="obiettivo" value="Più alto possibile"><span>Il più possibile</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Quante ore a settimana puoi metterci?</label>
+          <div class="opts" data-q="Ore/settimana">
+            <label class="opt"><input type="radio" name="ore" value="Meno di 5"><span>Meno di 5</span></label>
+            <label class="opt"><input type="radio" name="ore" value="5–10"><span>5–10</span></label>
+            <label class="opt"><input type="radio" name="ore" value="10–20"><span>10–20</span></label>
+            <label class="opt"><input type="radio" name="ore" value="20 +"><span>20+</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Le chat coi fan</label>
+          <div class="hint">È lì che si fa la maggior parte dei soldi. Sapere chi se ne occupa cambia tutta l'organizzazione.</div>
+          <div class="opts" data-q="Chat">
+            <label class="opt"><input type="radio" name="chat" value="Le gestisco io"><span>Le gestisco io</span></label>
+            <label class="opt"><input type="radio" name="chat" value="Meglio una persona dedicata"><span>Meglio qualcuno apposta</span></label>
+            <label class="opt"><input type="radio" name="chat" value="Da decidere insieme"><span>Da decidere insieme</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="quando">Da quando vorresti partire?</label>
+          <input type="text" id="quando" name="Quando partire" placeholder="Es. subito, tra un mese…">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Pratico & discrezione</legend>
+        <div class="field">
+          <label>Hai già la Partita IVA?</label>
+          <div class="opts" data-q="Partita IVA">
+            <label class="opt"><input type="radio" name="piva" value="Sì"><span>Sì</span></label>
+            <label class="opt"><input type="radio" name="piva" value="No"><span>No</span></label>
+            <label class="opt"><input type="radio" name="piva" value="Non lo so"><span>Non lo so</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Quanto puoi investire all'inizio?</label>
+          <div class="hint">Per attrezzatura e un po' di promozione nei primi mesi. Anche zero va bene, cambia solo la velocità.</div>
+          <div class="opts" data-q="Budget iniziale">
+            <label class="opt"><input type="radio" name="budget" value="Per ora nulla"><span>Per ora nulla</span></label>
+            <label class="opt"><input type="radio" name="budget" value="Fino a 300€"><span>Fino a 300€</span></label>
+            <label class="opt"><input type="radio" name="budget" value="300–1.000€"><span>300–1.000€</span></label>
+            <label class="opt"><input type="radio" name="budget" value="Oltre 1.000€"><span>Oltre 1.000€</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Quanta discrezione ti serve?</label>
+          <div class="hint">Possiamo bloccare l'Italia o la tua zona dal profilo, così chi ti conosce non ti trova.</div>
+          <div class="opts" data-q="Blocco geografico">
+            <label class="opt"><input type="radio" name="blocco" value="Sì, massima discrezione"><span>Massima discrezione</span></label>
+            <label class="opt"><input type="radio" name="blocco" value="Non mi serve"><span>Non mi serve</span></label>
+            <label class="opt"><input type="radio" name="blocco" value="Da valutare"><span>Da valutare</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="materiale">Hai già qualcosa o parti da zero?</label>
+          <input type="text" id="materiale" name="Materiale/esperienza" placeholder="Anche un semplice 'parto da zero'">
+        </div>
+        <div class="field">
+          <label for="note">Domande, dubbi, cose tue</label>
+          <textarea id="note" name="Note" placeholder="Scrivimi tutto quello che ti passa per la testa…"></textarea>
+        </div>
+      </fieldset>
+
+      <div class="send">
+        <p>Quando sei pronta, mandami tutto. Mi arriva dritto su WhatsApp e ne parliamo con calma.</p>
+        <a href="#" class="btn" id="sendBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2zm5.8 14.13c-.24.68-1.4 1.3-1.94 1.38-.5.07-1.12.1-1.81-.11-.42-.13-.95-.31-1.64-.6-2.88-1.25-4.76-4.15-4.9-4.34-.14-.19-1.17-1.55-1.17-2.96 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36l.55.01c.18.01.41-.07.64.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.3.38-.42.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.1.98 2.02 1.28 2.31 1.43.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.64-.14.26.09 1.66.78 1.94.93.29.14.48.21.55.33.07.12.07.69-.17 1.37z"/></svg>
+          Mandami le risposte
+        </a>
+        <br>
+        <button type="button" class="copy" id="copyBtn">oppure copia il riepilogo</button>
+      </div>
+    </form>
+  </section>
+
+  <footer>
+    <div class="fmark">transiva<span>.</span></div>
+    <p>Questa roba è solo per te. Quello che mi scrivi resta tra noi.</p>
+  </footer>
+
+<script>
+  /* ===== SOSTITUISCI CON IL TUO NUMERO WHATSAPP (prefisso paese, senza + né spazi) ===== */
+  const PHONE = "393519790678";
+  /* ===================================================================================== */
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  function buildSummary(){
+    const lines = ["Ciao Rodrigo! Ecco le mie risposte 👇",""];
+    document.querySelectorAll('.opts').forEach(group=>{
+      const sel = group.querySelector('input:checked');
+      lines.push("• " + group.dataset.q + ": " + (sel ? sel.value : "—"));
+    });
+    document.querySelectorAll('#brief input[type=text], #brief textarea').forEach(f=>{
+      const v = f.value.trim();
+      lines.push("• " + f.name + ": " + (v ? v : "—"));
+    });
+    return lines.join("\n");
+  }
+
+  document.getElementById('sendBtn').addEventListener('click', function(ev){
+    ev.preventDefault();
+    const text = encodeURIComponent(buildSummary());
+    window.open("https://wa.me/" + PHONE + "?text=" + text, "_blank");
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', async function(){
+    try{
+      await navigator.clipboard.writeText(buildSummary());
+      this.textContent = "riepilogo copiato ✓";
+      setTimeout(()=>{ this.textContent = "oppure copia il riepilogo"; }, 2500);
+    }catch(e){ this.textContent = "copia non riuscita — selezionalo a mano"; }
+  });
+</script>
+</body>
+</html>
